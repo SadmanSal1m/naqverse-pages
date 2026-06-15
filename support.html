@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Support · NaqiVerse</title>
+<meta name="description" content="Get help with NaqiVerse: account and data deletion, reporting players, bugs, progress and sign-in. Email eyesxpert@gmail.com." />
+<meta name="theme-color" content="#FBF0F6" />
+<meta name="robots" content="index, follow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236E3FC4'/%3E%3Ccircle cx='13' cy='13' r='5.5' fill='white' opacity='.95'/%3E%3Ccircle cx='21' cy='20' r='4' fill='%23F2A6C8'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --ink:#2E1B33; --ink-2:#6E5870; --ink-3:#A18FA1;
+    --grape:#6E3FC4; --grape-d:#5A33A6; --grape-soft:rgba(110,63,196,.10);
+    --rose:#E64C8E; --rose-d:#CE3E7E;
+    --ok:#2FB985;
+    --plum:#2B1640; --plum-2:#37204C;
+    --glass:rgba(255,255,255,.62); --glass-strong:rgba(255,255,255,.82); --glass-line:rgba(255,255,255,.8);
+    --line:rgba(70,30,80,.10);
+    --shadow:0 16px 44px -22px rgba(64,28,74,.28);
+    --shadow-lg:0 36px 80px -34px rgba(64,28,74,.40);
+    --radius:24px; --radius-sm:16px; --pill:999px; --maxw:780px;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); line-height:1.75; font-size:17px; font-weight:400;
+    background:#FBF0F6; min-height:100vh; overflow-x:hidden; position:relative;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  body::before{content:""; position:fixed; inset:-30%; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(48% 42% at 16% 12%, rgba(230,76,142,.13), transparent 60%),
+      radial-gradient(50% 48% at 86% 18%, rgba(110,63,196,.12), transparent 62%);
+    animation:mesh 40s ease-in-out infinite alternate;}
+  @keyframes mesh{from{transform:translate3d(-2%,-1%,0) scale(1)} to{transform:translate3d(3%,2%,0) scale(1.08)}}
+
+  .bubbles{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none;}
+  .bubble{position:absolute; bottom:-16vh; border-radius:50%; opacity:.3; box-shadow:inset 0 6px 14px rgba(255,255,255,.55); animation:rise linear infinite;}
+  .bubble::after{content:""; position:absolute; left:24%; top:18%; width:30%; height:24%; border-radius:50%; background:rgba(255,255,255,.6); filter:blur(2px);}
+  @keyframes rise{0%{transform:translateY(0) translateX(0) scale(.92); opacity:0;}12%{opacity:.3;}90%{opacity:.24;}100%{transform:translateY(-120vh) translateX(8px) scale(1.02); opacity:0;}}
+
+  .progress{position:fixed; top:0; left:0; height:3px; width:0; z-index:120; background:var(--grape); transition:width .08s linear;}
+
+  .nav{position:sticky; top:0; z-index:60; backdrop-filter:blur(16px) saturate(140%); -webkit-backdrop-filter:blur(16px) saturate(140%); background:rgba(251,240,246,.7); border-bottom:1px solid var(--line);}
+  .nav-in{max-width:var(--maxw); margin:0 auto; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px;}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none;}
+  .dots{display:inline-flex; align-items:center;}
+  .dots span{width:16px;height:16px;border-radius:50%;display:block;margin-left:-6px;border:2px solid #fff; box-shadow:0 2px 6px rgba(64,28,74,.18);}
+  .dots span:first-child{margin-left:0;}
+  .d1{background:var(--rose);} .d2{background:var(--grape);} .d3{background:#F2A6C8;} .d4{background:#A98AE0;}
+  .wordmark{font-weight:800; font-size:1.16rem; letter-spacing:-.02em; color:var(--grape);}
+  .navlink{font-weight:700; font-size:.84rem; text-decoration:none; color:var(--grape); padding:9px 16px; border-radius:var(--pill); background:var(--grape-soft); transition:transform .18s, background .18s;}
+  .navlink:hover{transform:translateY(-1px); background:rgba(110,63,196,.16);}
+  .navlink:focus-visible{outline:3px solid var(--grape); outline-offset:2px;}
+
+  .wrap{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 22px 80px;}
+
+  .hero{padding:74px 0 24px; text-align:center;}
+  .eyebrow{display:inline-block; font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--grape); background:var(--glass); border:1px solid var(--glass-line); padding:8px 16px; border-radius:var(--pill); margin:0 0 22px; box-shadow:var(--shadow); backdrop-filter:blur(10px);}
+  .title{font-size:clamp(2.7rem,10vw,4.4rem); font-weight:800; letter-spacing:-.03em; line-height:1.02; margin:0 0 22px; color:var(--ink);}
+  .lead{font-size:clamp(1.05rem,2.6vw,1.2rem); color:var(--ink-2); max-width:54ch; margin:0 auto;}
+
+  .glass{background:var(--glass-strong); border:1px solid var(--glass-line); border-radius:var(--radius); box-shadow:var(--shadow-lg); backdrop-filter:blur(22px) saturate(140%); -webkit-backdrop-filter:blur(22px) saturate(140%);}
+
+  .spotlight{margin:30px 0 14px; padding:38px 30px; border-radius:var(--radius); position:relative; overflow:hidden; color:#fff; text-align:center; background:linear-gradient(160deg,var(--plum),var(--plum-2)); box-shadow:var(--shadow-lg);}
+  .spotlight .label{font-size:.74rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:#C9AEE8; margin:0 0 8px;}
+  .spotlight h2{font-size:1.55rem; font-weight:800; margin:0 0 10px; letter-spacing:-.01em;}
+  .spotlight p{margin:0 0 24px; color:#E7DCEF; font-size:1.03rem;}
+  .btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:1.06rem; color:var(--plum); background:#fff; padding:16px 32px; border-radius:var(--pill); box-shadow:0 18px 40px -16px rgba(0,0,0,.45); transition:transform .2s, box-shadow .2s;}
+  .btn:hover{transform:translateY(-2px); box-shadow:0 24px 48px -16px rgba(0,0,0,.5);}
+  .btn:focus-visible{outline:3px solid #fff; outline-offset:3px;}
+  .reply{display:flex; align-items:center; justify-content:center; gap:9px; margin-top:18px; font-size:.88rem; color:#D6C4E2;}
+  .pulse{width:9px;height:9px;border-radius:50%;background:#5BE3A8; box-shadow:0 0 0 0 rgba(91,227,168,.55); animation:pulse 2.6s ease-out infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(91,227,168,.5)} 70%{box-shadow:0 0 0 9px rgba(91,227,168,0)} 100%{box-shadow:0 0 0 0 rgba(91,227,168,0)}}
+
+  .sec-head{margin:42px 0 18px; text-align:center;}
+  .sec-head .eyebrow{margin-bottom:12px;}
+  .sec-head h2{font-size:clamp(1.5rem,5vw,2rem); font-weight:800; letter-spacing:-.02em; margin:0;}
+
+  .faq{display:flex; flex-direction:column; gap:13px;}
+  .qa{overflow:hidden;}
+  .q{width:100%; text-align:left; background:none; border:0; cursor:pointer; font-family:inherit; padding:19px 22px; font-weight:700; color:var(--ink); font-size:1.02rem; display:flex; align-items:center; justify-content:space-between; gap:14px;}
+  .q:focus-visible{outline:3px solid var(--grape); outline-offset:-2px; border-radius:var(--radius);}
+  .chev{flex:none; width:26px; height:26px; border-radius:50%; background:var(--grape-soft); color:var(--grape); display:inline-flex; align-items:center; justify-content:center; transition:transform .28s, background .2s;}
+  .chev svg{width:13px;height:13px;}
+  .q[aria-expanded="true"] .chev{transform:rotate(180deg); background:rgba(110,63,196,.2);}
+  .a{max-height:0; overflow:hidden; transition:max-height .34s ease;}
+  html:not(.js) .a{max-height:none;}
+  .a-in{padding:0 22px 20px;}
+  .a-in p{margin:0 0 10px; color:var(--ink-2);}
+  .a-in p:last-child{margin-bottom:0;}
+  .a-in b{color:var(--ink); font-weight:700;}
+  a.inline{color:var(--grape); font-weight:600; text-decoration:none; border-bottom:1.5px solid rgba(110,63,196,.4);}
+  a.inline:hover{color:var(--rose); border-color:rgba(230,76,142,.5);}
+
+  .safety{margin:34px 0 0; padding:28px; position:relative; overflow:hidden; display:flex; gap:18px; align-items:flex-start;}
+  .safety::before{content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--grape);}
+  .safety .ic{flex:none; width:48px; height:48px; border-radius:15px; background:var(--grape); display:inline-flex; align-items:center; justify-content:center; box-shadow:0 12px 26px -12px rgba(110,63,196,.7);}
+  .safety .ic svg{width:25px; height:25px;}
+  .safety h3{margin:3px 0 7px; font-size:1.14rem; font-weight:800; color:var(--ink);}
+  .safety p{margin:0; color:var(--ink-2);}
+
+  footer{margin-top:48px; padding-top:26px; border-top:1px solid var(--line); text-align:center; color:var(--ink-3); font-size:.86rem;}
+  footer .flinks{display:flex; gap:9px; justify-content:center; align-items:center; margin-bottom:12px; flex-wrap:wrap;}
+  footer a{color:var(--grape); text-decoration:none; font-weight:600;}
+  footer a:hover{color:var(--rose);}
+  footer .sep{opacity:.5;}
+
+  html.js .reveal{opacity:0; transform:translateY(26px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+  html.js .reveal.in{opacity:1; transform:none;}
+
+  @media (max-width:600px){
+    body{font-size:16px;}
+    .wrap{padding:0 17px 60px;}
+    .hero{padding:54px 0 18px;}
+    .spotlight,.safety{padding:24px 19px;}
+    .safety{flex-direction:column; gap:14px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none !important; transition:none !important;}
+    html.js .reveal{opacity:1; transform:none;}
+    .bubbles{display:none;}
+  }
+</style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="bubbles" aria-hidden="true">
+    <span class="bubble" style="left:9%;width:60px;height:60px;background:radial-gradient(circle at 32% 30%,#F6C2DA,#E64C8E);animation-duration:30s;animation-delay:-2s;"></span>
+    <span class="bubble" style="left:24%;width:34px;height:34px;background:radial-gradient(circle at 32% 30%,#CDB6EC,#6E3FC4);animation-duration:24s;animation-delay:-10s;"></span>
+    <span class="bubble" style="left:42%;width:80px;height:80px;background:radial-gradient(circle at 32% 30%,#CDB6EC,#6E3FC4);animation-duration:36s;animation-delay:-6s;opacity:.22;"></span>
+    <span class="bubble" style="left:58%;width:44px;height:44px;background:radial-gradient(circle at 32% 30%,#F6C2DA,#E64C8E);animation-duration:27s;animation-delay:-1s;"></span>
+    <span class="bubble" style="left:73%;width:66px;height:66px;background:radial-gradient(circle at 32% 30%,#CDB6EC,#6E3FC4);animation-duration:33s;animation-delay:-16s;opacity:.24;"></span>
+    <span class="bubble" style="left:86%;width:38px;height:38px;background:radial-gradient(circle at 32% 30%,#F6C2DA,#E64C8E);animation-duration:25s;animation-delay:-8s;"></span>
+    <span class="bubble" style="left:17%;width:46px;height:46px;background:radial-gradient(circle at 32% 30%,#CDB6EC,#6E3FC4);animation-duration:29s;animation-delay:-20s;"></span>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-in">
+      <a class="brand" href="support.html" aria-label="NaqiVerse home">
+        <span class="dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span><span class="d4"></span></span>
+        <span class="wordmark">NaqiVerse</span>
+      </a>
+      <a class="navlink" href="privacy.html">Privacy &rarr;</a>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <span class="eyebrow">Help Center</span>
+      <h1 class="title">Support</h1>
+      <p class="lead">Stuck on something, found a bug, or need to manage your account? Here is how to get answers, and how to reach a real person.</p>
+    </header>
+
+    <div class="spotlight reveal">
+      <p class="label">Contact us</p>
+      <h2>We're here to help</h2>
+      <p>Email us about anything: bugs, accounts, feedback, or a question that isn't covered below.</p>
+      <a class="btn" href="mailto:eyesxpert@gmail.com?subject=NaqiVerse%20Support">✉&nbsp;&nbsp;eyesxpert@gmail.com</a>
+      <div class="reply"><span class="pulse"></span>We usually reply within a few days.</div>
+    </div>
+
+    <div class="sec-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+
+    <div class="faq">
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">How do I delete my account and data?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>Open <b>Profile &rarr; Settings</b> in the app and choose to delete your account. This permanently removes your account, profile, saved progress, and leaderboard entries.</p>
+          <p>Prefer us to do it? Email <a class="inline" href="mailto:eyesxpert@gmail.com?subject=Data%20deletion%20request">eyesxpert@gmail.com</a> from the address linked to your account.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">Do I need an account to play?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>No. You can play every game offline as a guest. Signing in is optional, and only needed if you want to <b>save your progress across devices</b>, appear on the <b>leaderboard</b>, or add <b>friends</b>.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">How do I report or block another player?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>Open the player's profile and choose <b>Block</b> or <b>Report</b>. Blocking immediately stops them from interacting with you. Reports are reviewed so we can act on abuse or rule-breaking.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">I found a bug. How do I report it?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>Email <a class="inline" href="mailto:eyesxpert@gmail.com?subject=NaqiVerse%20bug%20report">eyesxpert@gmail.com</a> with your device model, what happened, and the steps that led to it. Screenshots or a screen recording help a lot.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">How do Naqoins and themes work?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>Naqoins are NaqiVerse's in-game currency, and you earn them simply by playing. Spend them in the <b>Theme Shop</b> to unlock new looks for the app and games. There is no real money involved and nothing to buy with cash.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">My progress disappeared, or I can't sign in.<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>First, make sure you are signed in to the <b>same account</b> you used before, and that you have a working internet connection. Your saved progress restores from the cloud once you are signed in.</p>
+          <p>Still not right? Email us and we'll help you recover it.</p>
+        </div></div>
+      </div>
+
+      <div class="qa glass reveal">
+        <button class="q" aria-expanded="false">Does NaqiVerse cost anything?<span class="chev"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+        <div class="a"><div class="a-in">
+          <p>NaqiVerse is free to play. As it stands today there are <b>no ads</b> and <b>no in-app purchases</b>, and everything is unlocked through play.</p>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="safety glass reveal">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6l7-3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div>
+        <h3>Keeping NaqiVerse friendly</h3>
+        <p>NaqiVerse has zero tolerance for abusive behaviour or objectionable content. You can report or block any player from their profile, and we review every report. If something needs urgent attention, email us directly.</p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="flinks"><a href="privacy.html">Privacy Policy</a><span class="sep">·</span><a href="support.html">Support</a></div>
+      © 2026 NaqiVerse · Made with care.
+    </footer>
+  </div>
+
+  <script>
+  (function(){
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var bar = document.getElementById('progress');
+    function onScroll(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max>0 ? (h.scrollTop||document.body.scrollTop)/max*100 : 0) + '%';
+    }
+    document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+    var reveals = document.querySelectorAll('.reveal');
+    if (rm || !('IntersectionObserver' in window)) { reveals.forEach(function(el){ el.classList.add('in'); }); }
+    else {
+      var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -10% 0px', threshold:0.08});
+      reveals.forEach(function(el){ io.observe(el); });
+    }
+
+    var qs = document.querySelectorAll('.qa');
+    qs.forEach(function(card){
+      var btn = card.querySelector('.q'), panel = card.querySelector('.a');
+      btn.addEventListener('click', function(){
+        var open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        panel.style.maxHeight = open ? '0px' : (panel.firstElementChild.offsetHeight + 'px');
+      });
+    });
+    window.addEventListener('resize', function(){
+      qs.forEach(function(card){
+        var btn = card.querySelector('.q'), panel = card.querySelector('.a');
+        if (btn.getAttribute('aria-expanded') === 'true') panel.style.maxHeight = panel.firstElementChild.offsetHeight + 'px';
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
